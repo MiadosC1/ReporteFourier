@@ -3,7 +3,7 @@
 # App interactiva con Streamlit
 # Asignatura: Ecuaciones Diferenciales — ISC
 #
-# Ejecutar con:  streamlit run app.py
+# Ejecutar con:  streamlit run Fourier.py
 # Requiere:      pip install streamlit numpy matplotlib pandas
 # ============================================================
 

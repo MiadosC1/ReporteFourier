@@ -1,0 +1,49 @@
+# General OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+*.out
+*.err
+
+# Environment files
+.env
+.env.*
+
+# Build artifacts
+dist/
+build/
+out/
+target/
+
+# Dependency folders
+node_modules/
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Coverage and test output
+coverage/
+.coverage
+
+# Archives
+*.zip
+*.tar
+*.gz
+*.rar
+
+.devcontainer/
