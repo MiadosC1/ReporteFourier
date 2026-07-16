@@ -4,12 +4,12 @@
 # Asignatura: Ecuaciones Diferenciales — ISC
 #
 # Ejecutar con:  streamlit run Fourier.py
-# Requiere:      pip install streamlit numpy matplotlib pandas
+# Requiere:      pip install streamlit numpy pandas plotly
 # ============================================================
 
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import streamlit as st
 
 st.set_page_config(page_title="Serie de Fourier en senos", layout="wide")
@@ -61,27 +61,66 @@ x = np.linspace(x_min, x_max, puntos)
 f_original = x  # f(x) = x (valida dentro de (0, pi); fuera se compara con la recta)
 aproximacion = serie_senos(x, N)
 
-# ---------------- Gráfica comparativa ----------------
+# ---------------- Gráficas interactivas ----------------
 col1, col2 = st.columns([2, 1])
 
 with col1:
-    fig, ax = plt.subplots(figsize=(9, 5))
-    ax.plot(x, f_original, "k", lw=2, label="f(x) = x (original)")
-    ax.plot(x, aproximacion, "tab:blue", lw=1.6, label=f"S_{N}(x) — {N} términos")
-    ax.set_xlabel("x")
-    ax.set_ylabel("f(x)")
-    ax.grid(alpha=0.3)
-    ax.legend()
-    ax.set_title("Función original vs. aproximación de Fourier")
-    st.pyplot(fig)
-
-    # Error de aproximación
     error = np.abs(f_original - aproximacion)
-    fig2, ax2 = plt.subplots(figsize=(9, 2.5))
-    ax2.plot(x, error, "tab:red", lw=1.2)
-    ax2.set_title("Error absoluto |f(x) − S_N(x)|")
-    ax2.grid(alpha=0.3)
-    st.pyplot(fig2)
+
+    fig = go.Figure()
+    fig.add_trace(
+        go.Scatter(
+            x=x,
+            y=f_original,
+            mode="lines",
+            name="f(x) = x (original)",
+            line=dict(color="black", width=3),
+        )
+    )
+    fig.add_trace(
+        go.Scatter(
+            x=x,
+            y=aproximacion,
+            mode="lines",
+            name=f"S_{N}(x) — {N} términos",
+            line=dict(color="#1f77b4", width=2),
+        )
+    )
+    fig.update_layout(
+        title="Función original vs. aproximación de Fourier",
+        xaxis_title="x",
+        yaxis_title="f(x)",
+        template="plotly_white",
+        hovermode="x unified",
+        legend_title_text="Series",
+        height=500,
+    )
+    fig.update_xaxes(showgrid=True)
+    fig.update_yaxes(showgrid=True)
+    st.plotly_chart(fig, use_container_width=True)
+
+    fig2 = go.Figure()
+    fig2.add_trace(
+        go.Scatter(
+            x=x,
+            y=error,
+            mode="lines",
+            name="Error absoluto",
+            line=dict(color="#d62728", width=2),
+        )
+    )
+    fig2.update_layout(
+        title="Error absoluto |f(x) − S_N(x)|",
+        xaxis_title="x",
+        yaxis_title="Error",
+        template="plotly_white",
+        hovermode="x unified",
+        height=300,
+        showlegend=False,
+    )
+    fig2.update_xaxes(showgrid=True)
+    fig2.update_yaxes(showgrid=True)
+    st.plotly_chart(fig2, use_container_width=True)
 
 with col2:
     st.subheader("Coeficientes calculados")
